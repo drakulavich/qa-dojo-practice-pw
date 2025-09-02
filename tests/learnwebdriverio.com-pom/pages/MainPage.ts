@@ -1,4 +1,5 @@
-import { Locator, Page } from "@playwright/test";
+import { expect, Locator, Page } from "@playwright/test";
+import { BASE_URL } from "../utils/static";
 
 export class MainPage {
   page: Page;
@@ -24,8 +25,8 @@ export class MainPage {
     this.articleTags = this.page.locator(".article-page .tag-pill");
   }
 
-  async goToMain() {
-    await this.page.goto("https://demo.learnwebdriverio.com/");
+  async goTo() {
+    await this.page.goto(BASE_URL);
   }
 
   async clickRegisterLink() {
@@ -34,10 +35,12 @@ export class MainPage {
 
   async clickGlobalLink() {
     await this.globalFeedLink.click();
+    await expect(this.globalFeedLink).toContainClass("active");
   }
 
   async clickYourFeedLink() {
     await this.yourFeedLink.click();
+    await expect(this.yourFeedLink).toContainClass("active");
   }
 
   getArticleByName(name: string): Locator {
@@ -52,7 +55,7 @@ export class MainPage {
     await this.popularTags.filter({ hasText: tagName }).click();
   }
 
-  getTagByName(tagName: string) {
+  getTagByName(tagName: string): Locator {
     return this.articleTags.filter({ hasText: tagName });
   }
 

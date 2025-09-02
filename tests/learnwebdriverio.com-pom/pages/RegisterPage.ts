@@ -1,4 +1,5 @@
 import { Locator, Page } from "@playwright/test";
+import { User } from "../utils/randomData";
 
 export class RegisterPage {
   private page: Page;
@@ -15,10 +16,10 @@ export class RegisterPage {
     this.signUpButton = this.page.locator("form button");
   }
 
-  async registerUser(username: string, email: string, password: string) {
-    await this.usernameInput.fill(username);
-    await this.emailInput.fill(email);
-    await this.passwordInput.fill(password);
+  async registerUser(user: User) {
+    await this.usernameInput.fill(user.username);
+    await this.emailInput.fill(user.email);
+    await this.passwordInput.fill(user.password);
     await this.signUpButton.click();
   }
 }
