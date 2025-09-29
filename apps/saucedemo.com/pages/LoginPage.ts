@@ -1,6 +1,6 @@
 import { Locator } from "@playwright/test";
 import { BasePage } from "./BasePage";
-import { User } from "../utils/static";
+import { User } from "../types/userType";
 
 export class LoginPage extends BasePage {
   private usernameInput: Locator;
