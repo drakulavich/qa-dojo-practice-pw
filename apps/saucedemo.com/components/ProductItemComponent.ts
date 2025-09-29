@@ -1,22 +1,33 @@
+import { Page } from "@playwright/test";
 import { BaseComponent } from "./BaseComponent";
 import { ItemLocator } from "./ItemLocator";
 
 export class ProductItemComponent extends BaseComponent {
   locators: ItemLocator = new ItemLocator(this.page);
+  productName: string;
 
-  async addToCartByName(productName: string) {
-    await this.locators.getAddToCartButtonByName(productName).click();
+  constructor(page: Page, productName: string) {
+    super(page);
+    this.productName = productName;
   }
 
-  async removeFromCartByName(productName: string) {
-    await this.locators.getRemoveButtonByName(productName).click();
+  async addToCartByName() {
+    await this.locators.getAddToCartButtonByName(this.productName).click();
   }
 
-  async getDescription(productName: string) {
-    return await this.locators.getDescriptionLocator(productName).textContent();
+  async removeFromCartByName() {
+    await this.locators.getRemoveButtonByName(this.productName).click();
   }
 
-  async getItemPrice(productName: string) {
-    return await this.locators.getItemPriceLocator(productName).textContent();
+  async getDescription() {
+    return await this.locators
+      .getDescriptionLocator(this.productName)
+      .textContent();
+  }
+
+  async getItemPrice() {
+    return await this.locators
+      .getItemPriceLocator(this.productName)
+      .textContent();
   }
 }

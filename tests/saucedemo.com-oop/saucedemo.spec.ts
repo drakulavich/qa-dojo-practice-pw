@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { LoginPage } from "../../apps/saucedemo.com/pages/LoginPage";
 import { InventoryPage } from "../../apps/saucedemo.com/pages/InventoryPage";
 import { CartPage } from "../../apps/saucedemo.com/pages/CartPage";
@@ -20,14 +20,17 @@ test(
       password: "secret_sauce",
     };
     const itemName = "Sauce Labs Backpack";
+    const item = inventoryPage.getProductItem(itemName);
+    const cartItem = cartPage.getCartItem(itemName);
 
     await page.goto("/");
 
     await loginPage.loginAsUser(user);
-    await inventoryPage.itemComponent.addToCartByName(itemName);
+    await item.addToCartByName();
     await inventoryPage.openCart();
 
-    await cartPage.isItemAdded(itemName);
+    const price = await cartItem.getItemPrice();
+    expect(price).toContain("29.99");
     await cartPage.clickCheckout();
 
     const shippingInfo = randomShippingInfo();
