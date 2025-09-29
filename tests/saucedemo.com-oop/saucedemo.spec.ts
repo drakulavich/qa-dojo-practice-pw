@@ -1,5 +1,4 @@
 import { test } from "@playwright/test";
-import { BASE_URL } from "../../apps/saucedemo.com/utils/static";
 import { LoginPage } from "../../apps/saucedemo.com/pages/LoginPage";
 import { InventoryPage } from "../../apps/saucedemo.com/pages/InventoryPage";
 import { CartPage } from "../../apps/saucedemo.com/pages/CartPage";
@@ -22,7 +21,7 @@ test(
     };
     const itemName = "Sauce Labs Backpack";
 
-    await page.goto(BASE_URL);
+    await page.goto("/");
 
     await loginPage.loginAsUser(user);
     await inventoryPage.addItemByName(itemName);
