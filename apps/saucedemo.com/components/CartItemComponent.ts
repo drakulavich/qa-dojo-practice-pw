@@ -1,33 +1,22 @@
 import { BaseComponent } from "./BaseComponent";
+import { ItemLocator } from "./ItemLocator";
 
 export class CartItemComponent extends BaseComponent {
-  getProductTileByName = (productName: string) => {
-    return this.page
-      .getByRole("link", { name: productName })
-      .locator("xpath=/ancestor::*[@data-test='inventory-item']");
-  };
+  locators: ItemLocator = new ItemLocator(this.page);
 
   async addToCartByName(productName: string) {
-    await this.getProductTileByName(productName)
-      .getByRole("button", { name: "Add to cart" })
-      .click();
+    await this.locators.getAddToCartButtonByName(productName).click();
   }
 
   async removeFromCartByName(productName: string) {
-    await this.getProductTileByName(productName)
-      .getByRole("button", { name: "Remove" })
-      .click();
+    await this.locators.getRemoveButtonByName(productName).click();
   }
 
   async getDescription(productName: string) {
-    return await this.getProductTileByName(productName)
-      .locator("[data-test='inventory-item-desc']")
-      .textContent();
+    return await this.locators.getDescriptionLocator(productName).textContent();
   }
 
   async getItemPrice(productName: string) {
-    return await this.getProductTileByName(productName)
-      .locator("[data-test='inventory-item-price']")
-      .textContent();
+    return await this.locators.getItemPriceLocator(productName).textContent();
   }
 }

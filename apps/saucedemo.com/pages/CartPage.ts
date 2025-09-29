@@ -15,7 +15,7 @@ export class CartPage extends BasePage {
 
   async isItemAdded(itemName: string) {
     await expect(
-      this.cartItemComponent.getProductTileByName(itemName)
+      this.cartItemComponent.locators.getProductTileByName(itemName)
     ).toBeVisible();
   }
 
