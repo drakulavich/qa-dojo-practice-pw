@@ -1,21 +1,22 @@
 import { expect, Locator } from "@playwright/test";
 import { BasePage } from "./BasePage";
+import { CartItemComponent } from "../components/CartItemComponent";
 
 export class CartPage extends BasePage {
-  private inventoryItemName: Locator;
   private checkoutButton: Locator;
+  cartItemComponent: CartItemComponent;
 
   constructor(page: Page) {
     super(page);
 
-    this.inventoryItemName = this.page.locator(
-      '[data-test="inventory-item-name"]'
-    );
     this.checkoutButton = this.page.locator('[data-test="checkout"]');
+    this.cartItemComponent = new CartItemComponent(page);
   }
 
   async isItemAdded(itemName: string) {
-    await expect(this.inventoryItemName.getByText(itemName)).toBeVisible();
+    await expect(
+      this.cartItemComponent.getProductTileByName(itemName)
+    ).toBeVisible();
   }
 
   async clickCheckout() {

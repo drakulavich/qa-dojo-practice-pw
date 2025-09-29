@@ -1,24 +1,17 @@
 import { Locator } from "@playwright/test";
 import { BasePage } from "./BasePage";
+import { ProductItemComponent } from "../components/ProductItemComponent";
 
 export class InventoryPage extends BasePage {
-  private inventoryItem: Locator;
   private shoppingCartLink: Locator;
+  itemComponent: ProductItemComponent;
 
   constructor(page: Page) {
     super(page);
-
-    this.inventoryItem = this.page.locator('[data-test="inventory-item"]');
     this.shoppingCartLink = this.page.locator(
       '[data-test="shopping-cart-link"]'
     );
-  }
-
-  async addItemByName(itemName: string) {
-    await this.inventoryItem
-      .filter({ hasText: itemName })
-      .getByRole("button", { name: "Add to cart" })
-      .click();
+    this.itemComponent = new ProductItemComponent(page);
   }
 
   async openCart() {

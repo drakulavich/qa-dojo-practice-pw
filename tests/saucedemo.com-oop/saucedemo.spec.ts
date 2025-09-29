@@ -24,7 +24,7 @@ test(
     await page.goto("/");
 
     await loginPage.loginAsUser(user);
-    await inventoryPage.addItemByName(itemName);
+    await inventoryPage.itemComponent.addToCartByName(itemName);
     await inventoryPage.openCart();
 
     await cartPage.isItemAdded(itemName);
