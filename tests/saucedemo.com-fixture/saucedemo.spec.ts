@@ -2,6 +2,7 @@ import { test } from "./fixtures/baseFixture";
 import { randomShippingInfo } from "../../apps/saucedemo.com/utils/randomData";
 import { User } from "../../apps/saucedemo.com/types/userType";
 import { expect } from "@playwright/test";
+import { USERS } from "../../apps/saucedemo.com/utils/users";
 
 test(
   "SA-011 Sign in and add item to the cart",
@@ -37,3 +38,9 @@ test(
     );
   }
 );
+
+test.use({ userToLogin: USERS.visual_user });
+
+test("SA-012 Sign in with state", { tag: "@purchase" }, async ({ page }) => {
+  await page.goto("https://www.saucedemo.com");
+});

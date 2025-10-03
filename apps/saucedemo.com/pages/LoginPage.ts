@@ -1,6 +1,7 @@
 import { Locator } from "@playwright/test";
 import { BasePage } from "./BasePage";
 import { User } from "../types/userType";
+import { USERS } from "../utils/users";
 
 export class LoginPage extends BasePage {
   private usernameInput: Locator;
@@ -19,5 +20,12 @@ export class LoginPage extends BasePage {
     await this.usernameInput.fill(user.username);
     await this.passwordInput.fill(user.password);
     await this.loginButton.click();
+  }
+
+  async loginWithUsername(username: string) {
+    await this.loginAsUser({
+      username: username,
+      password: USERS.shared_password,
+    });
   }
 }
