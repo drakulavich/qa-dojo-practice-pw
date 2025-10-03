@@ -6,10 +6,10 @@ import { expect } from "@playwright/test";
 test(
   "SA-011 Sign in and add item to the cart",
   { tag: "@purchase" },
-  async ({ pageManager }) => {
+  async ({ pageManager, users }) => {
     const user: User = {
-      username: "standard_user",
-      password: "secret_sauce",
+      username: users.standard_user,
+      password: users.shared_password,
     };
 
     const itemName = "Sauce Labs Backpack";
