@@ -1,15 +1,12 @@
-import { expect, test } from "@playwright/test";
-import { UserController } from "../../apps/learnwebdriverio.com/api/users/UserController";
+import { expect } from "@playwright/test";
+import { test } from "./fixtures/api-fixture";
 import {
   UserRegistration,
   UserResponse,
 } from "../../apps/learnwebdriverio.com/api/users/UserTypes";
 import { Article } from "../../apps/learnwebdriverio.com/api/articles/articleTypes";
-import { ArticleController } from "../../apps/learnwebdriverio.com/api/articles/ArticleController";
 
-test("create user - should be created", async ({ request }) => {
-  const userController = new UserController(request);
-
+test("create user - should be created", async ({ userController }) => {
   const createUser: UserRegistration = {
     username: "drakulavich",
     email: "dra@kula.vich.by",
@@ -22,9 +19,7 @@ test("create user - should be created", async ({ request }) => {
   expect(responseJson.user.token).toBeTruthy();
 });
 
-test("login user - should be succesful", async ({ request }) => {
-  const userController = new UserController(request);
-
+test("login user - should be succesful", async ({ userController }) => {
   const loginUser: UserRegistration = {
     email: "dra@kula.vich.by",
     password: "new-admin-pass",
@@ -36,10 +31,10 @@ test("login user - should be succesful", async ({ request }) => {
   expect(responseJson.user.token).toBeTruthy();
 });
 
-test("create article - should be succesful", async ({ request }) => {
-  const userController = new UserController(request);
-  const articleController = new ArticleController(request);
-
+test("create article - should be succesful", async ({
+  userController,
+  articleController,
+}) => {
   const loginUser: UserRegistration = {
     email: "dra@kula.vich.by",
     password: "new-admin-pass",
